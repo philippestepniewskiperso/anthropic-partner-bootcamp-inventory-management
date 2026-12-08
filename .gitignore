@@ -53,3 +53,6 @@ logs/
 
 # Environment variables
 .env
+
+# Runtime data: restocking orders submitted from the UI
+server/data/submitted_orders.json
