@@ -5,7 +5,12 @@ export default {
     inventory: 'Inventory',
     orders: 'Orders',
     finance: 'Finance',
+    restocking: 'Restocking',
     demandForecast: 'Demand Forecast',
+    reports: 'Reports',
+    collapse: 'Collapse sidebar',
+    expand: 'Expand sidebar',
+    menu: 'Open menu',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -112,6 +117,13 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: 'Submitted Orders',
+    leadTime: 'Lead Time',
+    expectedDelivery: 'Expected Delivery',
+    submittedAt: 'Submitted',
+    totalCost: 'Total Cost',
+    noSubmittedOrders: 'No submitted restock orders yet',
+    daysUnit: '{count} days',
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -127,6 +139,36 @@ export default {
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
     }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    subtitle: 'Plan a restock order based on forecasted demand and your budget',
+    budget: 'Budget',
+    budgetLabel: 'Restock Budget',
+    plannedSpend: 'Planned Spend',
+    remaining: 'Remaining',
+    recommendedItems: 'Recommended Items',
+    table: {
+      sku: 'SKU',
+      name: 'Product',
+      trend: 'Trend',
+      currentStock: 'Current Stock',
+      forecast: 'Forecast Demand',
+      quantity: 'Order Qty',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time'
+    },
+    daysUnit: '{count} days',
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    successMessage: 'Order {orderNumber} placed. Lead time {days} days, expected delivery {date}.',
+    errorMessage: 'Failed to place order',
+    loadError: 'Failed to load recommendations',
+    emptyState: 'No items can be restocked within this budget',
+    skippedNote: '{count} items skipped (budget too low): {items}'
   },
 
   // Finance/Spending
