@@ -31,10 +31,8 @@
         <div class="card-header">
           <h3 class="card-title">Backlog Items</h3>
         </div>
-        <div v-if="backlogItems.length === 0" style="padding: 3rem; text-align: center;">
-          <p style="font-size: 1.125rem; color: #10b981; font-weight: 600;">
-            ✓ No backlog items - all orders can be fulfilled!
-          </p>
+        <div v-if="backlogItems.length === 0" class="empty-state">
+          <p class="empty-success">No backlog items - all orders can be fulfilled.</p>
         </div>
         <div v-else class="table-container">
           <table>
@@ -43,8 +41,8 @@
                 <th>Order ID</th>
                 <th>SKU</th>
                 <th>Item Name</th>
-                <th>Quantity Needed</th>
-                <th>Quantity Available</th>
+                <th class="num">Quantity Needed</th>
+                <th class="num">Quantity Available</th>
                 <th>Shortage</th>
                 <th>Days Delayed</th>
                 <th>Priority</th>
@@ -52,18 +50,18 @@
             </thead>
             <tbody>
               <tr v-for="item in backlogItems" :key="item.id">
-                <td><strong>{{ item.order_id }}</strong></td>
-                <td><strong>{{ item.item_sku }}</strong></td>
+                <td class="mono"><strong>{{ item.order_id }}</strong></td>
+                <td class="mono"><strong>{{ item.item_sku }}</strong></td>
                 <td>{{ item.item_name }}</td>
-                <td>{{ item.quantity_needed }}</td>
-                <td>{{ item.quantity_available }}</td>
+                <td class="num">{{ item.quantity_needed }}</td>
+                <td class="num">{{ item.quantity_available }}</td>
                 <td>
                   <span class="badge danger">
                     {{ item.quantity_needed - item.quantity_available }} units short
                   </span>
                 </td>
                 <td>
-                  <span :style="{ color: item.days_delayed > 7 ? '#ef4444' : '#f59e0b' }">
+                  <span :class="['delay', item.days_delayed > 7 ? 'delay-high' : 'delay-mid']">
                     {{ item.days_delayed }} days
                   </span>
                 </td>
@@ -150,3 +148,63 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.backlog .stats-grid > * {
+  animation: fade-up 0.4s ease both;
+}
+.backlog .stats-grid > *:nth-child(2) { animation-delay: 0.05s; }
+.backlog .stats-grid > *:nth-child(3) { animation-delay: 0.1s; }
+.backlog .stats-grid > *:nth-child(4) { animation-delay: 0.15s; }
+
+.loading,
+.error {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.delay {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.delay-high { color: var(--danger); }
+.delay-mid { color: var(--warning); }
+
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.empty-success {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--success);
+  margin: 0;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backlog .stats-grid > * { animation: none; }
+}
+</style>

@@ -5,7 +5,12 @@ export default {
     inventory: '在庫',
     orders: '注文',
     finance: '財務',
+    restocking: '補充',
     demandForecast: '需要予測',
+    reports: 'レポート',
+    collapse: 'サイドバーを折りたたむ',
+    expand: 'サイドバーを展開',
+    menu: 'メニューを開く',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -112,6 +117,13 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submittedOrders: '発注済み注文',
+    leadTime: 'リードタイム',
+    expectedDelivery: '納品予定日',
+    submittedAt: '発注日',
+    totalCost: '合計コスト',
+    noSubmittedOrders: '発注済みの補充注文はありません',
+    daysUnit: '{count}日',
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -127,6 +139,36 @@ export default {
       expectedDelivery: '予定配達日',
       actualDelivery: '実際の配達日'
     }
+  },
+
+  // Restocking
+  restocking: {
+    title: '補充',
+    subtitle: '需要予測と予算に基づいて補充注文を計画します',
+    budget: '予算',
+    budgetLabel: '補充予算',
+    plannedSpend: '計画支出',
+    remaining: '残額',
+    recommendedItems: '推奨品目',
+    table: {
+      sku: 'SKU',
+      name: '製品',
+      trend: 'トレンド',
+      currentStock: '現在在庫',
+      forecast: '予測需要',
+      quantity: '注文数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム'
+    },
+    daysUnit: '{count}日',
+    placeOrder: '注文する',
+    submitting: '送信中...',
+    successMessage: '注文 {orderNumber} を発注しました。リードタイム {days}日、納品予定日 {date}。',
+    errorMessage: '注文の送信に失敗しました',
+    loadError: '推奨の読み込みに失敗しました',
+    emptyState: 'この予算で補充できる品目はありません',
+    skippedNote: '{count}件をスキップ（予算不足）: {items}'
   },
 
   // Finance/Spending

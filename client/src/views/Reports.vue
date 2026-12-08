@@ -18,19 +18,19 @@
             <thead>
               <tr>
                 <th>Quarter</th>
-                <th>Total Orders</th>
-                <th>Total Revenue</th>
-                <th>Avg Order Value</th>
-                <th>Fulfillment Rate</th>
+                <th class="num">Total Orders</th>
+                <th class="num">Total Revenue</th>
+                <th class="num">Avg Order Value</th>
+                <th class="num">Fulfillment Rate</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="(q, index) in quarterlyData" :key="index">
-                <td><strong>{{ q.quarter }}</strong></td>
-                <td>{{ q.total_orders }}</td>
-                <td>${{ formatNumber(q.total_revenue) }}</td>
-                <td>${{ formatNumber(q.avg_order_value) }}</td>
-                <td>
+                <td class="mono"><strong>{{ q.quarter }}</strong></td>
+                <td class="num">{{ q.total_orders }}</td>
+                <td class="num">${{ formatNumber(q.total_revenue) }}</td>
+                <td class="num">${{ formatNumber(q.avg_order_value) }}</td>
+                <td class="num">
                   <span :class="getFulfillmentClass(q.fulfillment_rate)">
                     {{ q.fulfillment_rate }}%
                   </span>
@@ -72,24 +72,24 @@
             <thead>
               <tr>
                 <th>Month</th>
-                <th>Orders</th>
-                <th>Revenue</th>
-                <th>Change</th>
-                <th>Growth Rate</th>
+                <th class="num">Orders</th>
+                <th class="num">Revenue</th>
+                <th class="num">Change</th>
+                <th class="num">Growth Rate</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="(month, index) in monthlyData" :key="index">
                 <td><strong>{{ formatMonth(month.month) }}</strong></td>
-                <td>{{ month.order_count }}</td>
-                <td>${{ formatNumber(month.revenue) }}</td>
-                <td>
+                <td class="num">{{ month.order_count }}</td>
+                <td class="num">${{ formatNumber(month.revenue) }}</td>
+                <td class="num">
                   <span v-if="index > 0" :class="getChangeClass(month.revenue, monthlyData[index - 1].revenue)">
                     {{ getChangeValue(month.revenue, monthlyData[index - 1].revenue) }}
                   </span>
                   <span v-else>-</span>
                 </td>
-                <td>
+                <td class="num">
                   <span v-if="index > 0" :class="getChangeClass(month.revenue, monthlyData[index - 1].revenue)">
                     {{ getGrowthRate(month.revenue, monthlyData[index - 1].revenue) }}
                   </span>
@@ -317,54 +317,52 @@ export default {
 </script>
 
 <style scoped>
-.reports {
-  padding: 0;
+.reports > div > .card,
+.reports .stats-grid > * {
+  animation: fade-up 0.4s ease both;
 }
+.reports > div > .card:nth-child(2) { animation-delay: 0.06s; }
+.reports > div > .card:nth-child(3) { animation-delay: 0.12s; }
+.reports .stats-grid > *:nth-child(1) { animation-delay: 0.18s; }
+.reports .stats-grid > *:nth-child(2) { animation-delay: 0.22s; }
+.reports .stats-grid > *:nth-child(3) { animation-delay: 0.26s; }
+.reports .stats-grid > *:nth-child(4) { animation-delay: 0.3s; }
 
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
+.reports > div > .card {
   margin-bottom: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .card-header {
-  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .card-title {
-  font-size: 1.25rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text);
   margin: 0;
 }
 
 .reports-table {
   width: 100%;
-  border-collapse: collapse;
 }
 
-.reports-table th {
-  background: #f8fafc;
-  padding: 0.75rem;
-  text-align: left;
-  font-weight: 600;
-  color: #64748b;
-  border-bottom: 2px solid #e2e8f0;
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
 }
 
-.reports-table td {
-  padding: 0.75rem;
-  border-bottom: 1px solid #e2e8f0;
+.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-.reports-table tr:hover {
-  background: #f8fafc;
-}
+th.num { font-family: inherit; }
 
 .chart-container {
-  padding: 2rem 1rem;
+  padding: 1.5rem 1.5rem 1rem;
   min-height: 300px;
 }
 
@@ -374,6 +372,10 @@ export default {
   justify-content: space-around;
   height: 250px;
   gap: 0.5rem;
+  background-image: linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 100% 50px;
+  background-position: 0 0;
+  background-repeat: repeat-y;
 }
 
 .bar-wrapper {
@@ -393,96 +395,57 @@ export default {
 
 .bar {
   width: 100%;
-  background: linear-gradient(to top, #3b82f6, #60a5fa);
+  background: var(--accent);
   border-radius: 4px 4px 0 0;
-  transition: all 0.3s;
+  transition: background 0.2s;
   cursor: pointer;
 }
 
 .bar:hover {
-  background: linear-gradient(to top, #2563eb, #3b82f6);
+  background: var(--accent-hover);
 }
 
 .bar-label {
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  color: #64748b;
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  color: var(--text-subtle);
   text-align: center;
   transform: rotate(-45deg);
   white-space: nowrap;
   margin-top: 1.5rem;
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.stat-card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #3b82f6;
-}
-
-.stat-label {
-  font-size: 0.875rem;
-  color: #64748b;
-  margin-bottom: 0.5rem;
-}
-
-.stat-value {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.875rem;
+.positive-change {
+  color: var(--success);
   font-weight: 500;
 }
 
-.badge.success {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.badge.warning {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.badge.danger {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.positive-change {
-  color: #16a34a;
-  font-weight: 600;
-}
-
 .negative-change {
-  color: #dc2626;
-  font-weight: 600;
+  color: var(--danger);
+  font-weight: 500;
 }
 
 .loading {
   text-align: center;
   padding: 3rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .error {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-soft);
+  color: var(--danger);
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius);
   margin: 1rem 0;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reports > div > .card,
+  .reports .stats-grid > * { animation: none; }
 }
 </style>
